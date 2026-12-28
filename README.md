@@ -14,6 +14,10 @@
   <a href="LICENCE.md"><img alt="License" src="https://img.shields.io/badge/license-MIT-66d9c2?style=for-the-badge"></a>
 </p>
 
+<p align="center">
+  <a href="https://discord.gg/FhwKMgupxB"><img src="https://raw.githubusercontent.com/Nerdy-Technician/NerdyStore/main/.github/discord-button.svg" alt="Join the Discord" height="56"></a>
+</p>
+
 ## What It Does
 
 SnippyCode is a private code library for storing useful snippets, install commands, scripts, and implementation notes. It pairs a Monaco-powered editor with authentication, auditability, raw-link sharing, and GitHub sync so a small team can keep working code close at hand without making it public.
