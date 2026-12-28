@@ -955,7 +955,7 @@ export const runSnippet = asyncWrapper(
     res: Response,
     next: NextFunction
   ): Promise<void> => {
-    const snippet = await SnippetModel.findByPk(req.params.id);
+    const snippet = await SnippetModel.findByPk(String(req.params.id));
 
     if (!snippet) {
       return next(new ErrorResponse(404, 'Snippet was not found'));
@@ -1133,7 +1133,7 @@ export const runSnippet = asyncWrapper(
 
 export const generateSnippetRawToken = asyncWrapper(
   async (req: AuthenticatedRequest, res: Response, next: NextFunction): Promise<void> => {
-    const snippet = await SnippetModel.findByPk(req.params.id);
+    const snippet = await SnippetModel.findByPk(String(req.params.id));
 
     if (!snippet) {
       return next(new ErrorResponse(404, 'Snippet was not found'));
@@ -1165,7 +1165,7 @@ export const generateSnippetRawToken = asyncWrapper(
 
 export const revokeSnippetRawToken = asyncWrapper(
   async (req: AuthenticatedRequest, res: Response, next: NextFunction): Promise<void> => {
-    const snippet = await SnippetModel.findByPk(req.params.id);
+    const snippet = await SnippetModel.findByPk(String(req.params.id));
 
     if (!snippet) {
       return next(new ErrorResponse(404, 'Snippet was not found'));
@@ -1475,7 +1475,7 @@ export const recordSnippetActivity = asyncWrapper(
       return next(new ErrorResponse(400, 'Activity type must be view or copy'));
     }
 
-    const snippet = await SnippetModel.findByPk(req.params.id, { attributes: ['id'] });
+    const snippet = await SnippetModel.findByPk(String(req.params.id), { attributes: ['id'] });
 
     if (!snippet) {
       return next(new ErrorResponse(404, 'Snippet was not found'));
@@ -1494,7 +1494,7 @@ export const recordSnippetActivity = asyncWrapper(
  */
 export const setFavorite = asyncWrapper(
   async (req: AuthenticatedRequest, res: Response, next: NextFunction): Promise<void> => {
-    const snippet = await SnippetModel.findByPk(req.params.id, { attributes: ['id'] });
+    const snippet = await SnippetModel.findByPk(String(req.params.id), { attributes: ['id'] });
 
     if (!snippet) {
       return next(new ErrorResponse(404, 'Snippet was not found'));
@@ -1515,7 +1515,7 @@ export const setFavorite = asyncWrapper(
  */
 export const renderSnippet = asyncWrapper(
   async (req: AuthenticatedRequest, res: Response, next: NextFunction): Promise<void> => {
-    const snippet = await SnippetModel.findByPk(req.params.id);
+    const snippet = await SnippetModel.findByPk(String(req.params.id));
 
     if (!snippet) {
       return next(new ErrorResponse(404, 'Snippet was not found'));
@@ -1597,7 +1597,7 @@ const aiError = (err: unknown) =>
  */
 export const explainSnippetRoute = asyncWrapper(
   async (req: AuthenticatedRequest, res: Response, next: NextFunction): Promise<void> => {
-    const snippet = await SnippetModel.findByPk(req.params.id);
+    const snippet = await SnippetModel.findByPk(String(req.params.id));
 
     if (!snippet) {
       return next(new ErrorResponse(404, 'Snippet was not found'));
@@ -1635,7 +1635,7 @@ export const explainSnippetRoute = asyncWrapper(
  */
 export const convertSnippetRoute = asyncWrapper(
   async (req: AuthenticatedRequest, res: Response, next: NextFunction): Promise<void> => {
-    const snippet = await SnippetModel.findByPk(req.params.id);
+    const snippet = await SnippetModel.findByPk(String(req.params.id));
 
     if (!snippet) {
       return next(new ErrorResponse(404, 'Snippet was not found'));
