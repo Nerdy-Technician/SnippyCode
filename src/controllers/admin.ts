@@ -272,7 +272,7 @@ const describeAuditJob = (action: string, metadata: Record<string, any>): string
 };
 
 const listServerTasks = async () => {
-  let stored: any[] = [];
+  let stored: any[];
 
   try {
     stored = (

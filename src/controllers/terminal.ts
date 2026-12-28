@@ -276,7 +276,7 @@ export const switchTerminalUser = asyncWrapper(async (req: AuthenticatedRequest,
   if (req.body?.session && String(req.body.session) !== session.id) {
     return next(new ErrorResponse(409, 'This terminal session is no longer current. Reload it.'));
   }
-  let user = '';
+  let user: string;
   try {
     user = requestTerminalUser(session, req.body?.user);
   } catch (err) {

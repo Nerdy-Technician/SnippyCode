@@ -80,7 +80,7 @@ const postJson = (
         res.on('data', chunk => chunks.push(chunk));
         res.on('end', () => {
           const text = Buffer.concat(chunks).toString('utf8');
-          let parsedBody: any = {};
+          let parsedBody: any;
 
           try {
             parsedBody = text ? JSON.parse(text) : {};

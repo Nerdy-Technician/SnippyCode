@@ -106,7 +106,7 @@ let cache: { at: number; release: AgentRelease | null } | null = null;
  */
 export const loadRelease = (now = Date.now()): AgentRelease | null => {
   if (cache && now - cache.at < 30_000) return cache.release;
-  let release: AgentRelease | null = null;
+  let release: AgentRelease | null;
   try {
     const keys = trustedKeys();
     if (!keys.length && process.env.NODE_ENV === 'production') throw new Error('no trusted key');

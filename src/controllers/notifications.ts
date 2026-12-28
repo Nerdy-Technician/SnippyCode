@@ -22,7 +22,7 @@ const auditActor = (req: AuthenticatedRequest) => ({
 
 // Webhook URLs are credentials, so only the host is ever shown again
 const webhookJson = (webhook: WebhookInstance) => {
-  let host = '';
+  let host: string;
 
   try {
     host = new URL(decryptSecret(webhook.url)).host;

@@ -468,7 +468,7 @@ describe('agent auto-update', { skip }, () => {
     try {
       execFileSync('shellcheck', ['-S', 'warning', join(repo, 'agent', 'snippycode-agent.sh')], { stdio: 'pipe' });
     } catch (err: any) {
-      if (err.code !== 'ENOENT') throw new Error(String(err.stdout || err));
+      if (err.code !== 'ENOENT') throw new Error(String(err.stdout || err), { cause: err });
     }
   });
 });

@@ -228,7 +228,7 @@ const storeInventory = async (
     return result.stdout;
   }
 
-  let inventory: Record<string, unknown> = {};
+  let inventory: Record<string, unknown>;
   try {
     inventory = JSON.parse(device.inventory || '{}');
   } catch {

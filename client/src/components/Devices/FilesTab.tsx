@@ -111,7 +111,7 @@ export const FilesTab = (props: { deviceId: number; windows: boolean; online: bo
   };
 
   const save = (name: string, bytes: Uint8Array) => {
-    const url = URL.createObjectURL(new Blob([bytes]));
+    const url = URL.createObjectURL(new Blob([bytes as BlobPart]));
     const link = document.createElement('a');
     link.href = url;
     link.download = name;

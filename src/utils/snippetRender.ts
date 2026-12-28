@@ -44,7 +44,7 @@ export const renderSnippetFor = async (options: {
     includeSecrets: options.includeSecrets
   });
   // Raw queries hand back the stored JSON text; anything unreadable means no definitions
-  let definitions: VariableDefinition[] = [];
+  let definitions: VariableDefinition[];
   const given: unknown = options.definitions;
   try {
     const list = typeof given === 'string' ? JSON.parse(given) : given;

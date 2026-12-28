@@ -243,7 +243,7 @@ export const login = asyncWrapper(
     }
 
     if (user.mfaEnabled) {
-      let validChallenge = false;
+      let validChallenge: boolean;
 
       try {
         // An empty or missing token fails verification and lands in catch
@@ -256,7 +256,7 @@ export const login = asyncWrapper(
         validChallenge = false;
       }
 
-      let validCode = false;
+      let validCode: boolean;
 
       try {
         validCode = authenticator.verify({
