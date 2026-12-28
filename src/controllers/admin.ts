@@ -1,6 +1,5 @@
 import bcrypt from 'bcryptjs';
 import { Request, Response, NextFunction } from 'express';
-import { Issuer } from 'openid-client';
 import { Op } from 'sequelize';
 import { asyncWrapper, AuthenticatedRequest } from '../middleware';
 import {
@@ -55,6 +54,7 @@ import {
   saveAiSettings
 } from '../utils/aiSettings';
 import { testAiProvider } from '../utils/aiAssist';
+import { discoverOidc, oidcAuthorizationUrl } from '../utils/oidcClient';
 import {
   completeClaudeLogin,
   disconnectAiProvider,
@@ -562,26 +562,17 @@ export const testOidcSettings = asyncWrapper(
       throw new ErrorResponse(400, 'Issuer URL, client ID, and redirect URI are required');
     }
 
-    const issuer = await Issuer.discover(settings.issuerUrl);
-    const client = new issuer.Client({
-      client_id: settings.clientId,
-      client_secret: settings.clientSecret,
-      redirect_uris: [settings.redirectUri],
-      response_types: ['code']
-    });
-    const authorizationUrl = client.authorizationUrl({
-      scope: settings.scopes || 'openid email profile',
-      state: 'admin-test',
-      nonce: 'admin-test'
-    });
+    const config = await discoverOidc(settings);
+    const metadata = config.serverMetadata();
+    const authorizationUrl = oidcAuthorizationUrl(config, settings, 'admin-test', 'admin-test');
 
     res.status(200).json({
       data: {
         ok: true,
-        issuer: issuer.issuer,
-        authorizationEndpoint: issuer.metadata.authorization_endpoint,
-        tokenEndpoint: issuer.metadata.token_endpoint,
-        userinfoEndpoint: issuer.metadata.userinfo_endpoint || null,
+        issuer: metadata.issuer,
+        authorizationEndpoint: metadata.authorization_endpoint,
+        tokenEndpoint: metadata.token_endpoint,
+        userinfoEndpoint: metadata.userinfo_endpoint || null,
         authorizationUrl
       }
     });
