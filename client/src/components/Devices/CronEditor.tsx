@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type JSX } from 'react';
 import { AgentJobState } from '../../typescript/interfaces';
 
 export const CRON_OFF_MARKER = '#off# ';

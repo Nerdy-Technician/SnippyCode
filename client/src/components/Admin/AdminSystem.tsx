@@ -1,4 +1,4 @@
-import { useContext, useEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useRef, useState, type JSX } from 'react';
 import axios from 'axios';
 import { AuthContext } from '../../store';
 import { BackupScheduleSettings, Response, StoredBackup } from '../../typescript/interfaces';

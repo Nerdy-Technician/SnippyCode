@@ -1,5 +1,5 @@
-import { useContext, useEffect, useState } from 'react';
-import { Link, useHistory, useParams } from 'react-router-dom';
+import { useContext, useEffect, useState, type JSX } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import axios from 'axios';
 import { AuthContext, SnippetsContext } from '../store';
 import { Card, Layout } from '../components/UI';
@@ -456,7 +456,7 @@ export const Policies = (): JSX.Element => {
   const { user } = useContext(AuthContext);
   const { sites, getSites } = useContext(SnippetsContext);
   const { id } = useParams<{ id?: string }>();
-  const history = useHistory();
+  const navigate = useNavigate();
   const [policies, setPolicies] = useState<Policy[] | null>(null);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
@@ -500,7 +500,7 @@ export const Policies = (): JSX.Element => {
             </p>
           </div>
           {admin && !editing && (
-            <button type='button' className='btn btn-primary' onClick={() => history.push('/policies/new')}>
+            <button type='button' className='btn btn-primary' onClick={() => navigate('/policies/new')}>
               New policy
             </button>
           )}
@@ -520,12 +520,12 @@ export const Policies = (): JSX.Element => {
               policy={editing === 'new' ? undefined : editing}
               onSaved={() => {
                 load();
-                history.push('/policies');
+                navigate('/policies');
               }}
-              onCancel={() => history.push('/policies')}
+              onCancel={() => navigate('/policies')}
               onDeleted={() => {
                 load();
-                history.push('/policies');
+                navigate('/policies');
               }}
             />
           </Card>
@@ -586,7 +586,7 @@ export const Policies = (): JSX.Element => {
                           Patch now
                         </button>
                       )}
-                      <button type='button' className='btn btn-sm btn-outline-secondary' onClick={() => history.push(`/policies/${policy.id}`)}>
+                      <button type='button' className='btn btn-sm btn-outline-secondary' onClick={() => navigate(`/policies/${policy.id}`)}>
                         Edit
                       </button>
                     </span>

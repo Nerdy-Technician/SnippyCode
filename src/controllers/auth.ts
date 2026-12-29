@@ -6,7 +6,6 @@ import bcrypt from 'bcryptjs';
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
 import { authenticator } from 'otplib';
-import { generators, Issuer } from 'openid-client';
 import QRCode from 'qrcode';
 import { Op } from 'sequelize';
 import {
@@ -27,6 +26,7 @@ import {
   configuredPublicBaseUrl
 } from '../utils';
 import { getAiSettings } from '../utils/aiSettings';
+import { discoverOidc, oidcAuthorizationUrl, oidcExchangeCode, randomOidcNonce } from '../utils/oidcClient';
 import {
   getOidcSettings,
   oidcIsReady,
@@ -243,7 +243,7 @@ export const login = asyncWrapper(
     }
 
     if (user.mfaEnabled) {
-      let validChallenge = false;
+      let validChallenge: boolean;
 
       try {
         // An empty or missing token fails verification and lands in catch
@@ -256,7 +256,7 @@ export const login = asyncWrapper(
         validChallenge = false;
       }
 
-      let validCode = false;
+      let validCode: boolean;
 
       try {
         validCode = authenticator.verify({
@@ -456,14 +456,8 @@ export const oidcStart = asyncWrapper(
       return next(new ErrorResponse(404, 'OIDC login is not configured'));
     }
 
-    const issuer = await Issuer.discover(settings.issuerUrl);
-    const client = new issuer.Client({
-      client_id: settings.clientId,
-      client_secret: settings.clientSecret,
-      redirect_uris: [settings.redirectUri],
-      response_types: ['code']
-    });
-    const nonce = generators.nonce();
+    const config = await discoverOidc(settings);
+    const nonce = randomOidcNonce();
     const state = signOidcState(nonce);
 
     res.cookie('snippycode_oidc', JSON.stringify({ state, nonce }), {
@@ -471,13 +465,7 @@ export const oidcStart = asyncWrapper(
       secure: isSecureRequest(req)
     });
 
-    res.redirect(
-      client.authorizationUrl({
-        scope: settings.scopes || 'openid email profile',
-        state,
-        nonce
-      })
-    );
+    res.redirect(oidcAuthorizationUrl(config, settings, state, nonce));
   }
 );
 
@@ -500,21 +488,11 @@ export const oidcCallback = asyncWrapper(
       );
     }
 
-    const issuer = await Issuer.discover(settings.issuerUrl);
-    const client = new issuer.Client({
-      client_id: settings.clientId,
-      client_secret: settings.clientSecret,
-      redirect_uris: [settings.redirectUri],
-      response_types: ['code']
-    });
-    const params = client.callbackParams(req);
+    const config = await discoverOidc(settings);
 
-    let tokenSet;
+    let claims: Record<string, unknown>;
     try {
-      tokenSet = await client.callback(settings.redirectUri, params, {
-        state: checks.state,
-        nonce: checks.nonce
-      });
+      claims = await oidcExchangeCode(config, settings.redirectUri, req.originalUrl, checks);
     } catch (err) {
       return next(
         new ErrorResponse(
@@ -523,7 +501,6 @@ export const oidcCallback = asyncWrapper(
         )
       );
     }
-    const claims = tokenSet.claims();
     const subject = String(claims[settings.subjectClaim] || '').trim();
     const email = String(claims[settings.emailClaim] || '').trim().toLowerCase();
     const displayName = String(claims[settings.nameClaim] || email).trim();

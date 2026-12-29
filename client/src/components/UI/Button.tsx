@@ -1,4 +1,5 @@
 import { Color } from '../../typescript/types';
+import type { JSX } from 'react';
 
 interface Props {
   text: string;

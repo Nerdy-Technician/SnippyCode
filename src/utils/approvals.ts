@@ -317,7 +317,7 @@ export const expireApprovals = async (now = new Date()): Promise<number> => {
 
 /** Safe to show: never the held payload */
 export const approvalJson = (approval: RunApprovalInstance, names: { [id: number]: string } = {}) => {
-  let targets: ApprovalTarget[] = [];
+  let targets: ApprovalTarget[];
   try {
     targets = JSON.parse(approval.targets);
   } catch {

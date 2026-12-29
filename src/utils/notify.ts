@@ -251,7 +251,7 @@ export const deliverWebhook = async (
   const body = JSON.stringify(formatPayload(webhook.type, notification));
   const delays = options.retries === false ? [0] : RETRY_DELAYS_MS;
   let url: string;
-  let secret = '';
+  let secret: string;
 
   try {
     url = decryptSecret(webhook.url);

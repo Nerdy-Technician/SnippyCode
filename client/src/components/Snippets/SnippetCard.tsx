@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { useContext } from 'react';
+import { useContext, type JSX } from 'react';
 import { Snippet } from '../../typescript/interfaces';
 import { canEditSnippets, dateParser, badgeColor } from '../../utils';
 import { Badge, Button, Card } from '../UI';
@@ -29,10 +29,7 @@ export const SnippetCard = (props: Props): JSX.Element => {
       {/* TITLE */}
       <h5 className='card-title snippet-card-title'>
         <Link
-          to={{
-            pathname: `/snippet/${id}`,
-            state: { from: window.location.pathname }
-          }}
+          to={`/snippet/${id}`} state={{ from: window.location.pathname }}
           onClick={() => setSnippet(id)}
         >
           {title}
@@ -67,10 +64,7 @@ export const SnippetCard = (props: Props): JSX.Element => {
         {/* ACTIONS */}
         <div className='d-flex justify-content-end flex-wrap gap-2'>
           <Link
-            to={{
-              pathname: `/snippet/${id}`,
-              state: { from: window.location.pathname }
-            }}
+            to={`/snippet/${id}`} state={{ from: window.location.pathname }}
           >
             <Button
               text='View'

@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Link, useHistory, useLocation } from 'react-router-dom';
+import { useEffect, useMemo, useState, type JSX } from 'react';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import axios from 'axios';
 import { Card, Layout } from '../components/UI';
 import { DeviceListItem, Response } from '../typescript/interfaces';
@@ -36,7 +36,7 @@ const needsAttention = (device: DeviceListItem): boolean =>
   !device.online || (diskPercent(device) || 0) >= 90 || device.updateAvailable;
 
 export const Devices = (): JSX.Element => {
-  const history = useHistory();
+  const navigate = useNavigate();
   const location = useLocation();
   const params = new URLSearchParams(location.search);
   const [devices, setDevices] = useState<DeviceListItem[] | null>(null);
@@ -66,7 +66,7 @@ export const Devices = (): JSX.Element => {
     } else {
       next.delete(key);
     }
-    history.replace({ search: next.toString() ? `?${next}` : '' });
+    navigate({ search: next.toString() ? `?${next}` : '' }, { replace: true });
   };
 
   const sites = useMemo(
@@ -240,7 +240,7 @@ export const Devices = (): JSX.Element => {
                       className={device.online ? '' : 'is-offline'}
                       onClick={event => {
                         if (!(event.target as HTMLElement).closest('a')) {
-                          history.push(`/devices/${device.id}`);
+                          navigate(`/devices/${device.id}`);
                         }
                       }}
                     >

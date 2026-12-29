@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type JSX } from 'react';
 import copy from 'clipboard-copy';
 import { Link } from 'react-router-dom';
 import Icon from '@mdi/react';

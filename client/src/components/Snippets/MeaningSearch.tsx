@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type JSX } from 'react';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { Response, Snippet } from '../../typescript/interfaces';
@@ -56,7 +56,7 @@ export const MeaningSearch = (): JSX.Element => {
           {results.length === 0 && <li className='text-muted'>Nothing in the library fits that.</li>}
           {results.map(result => (
             <li key={result.id}>
-              <Link to={{ pathname: `/snippet/${result.id}`, state: { from: '/snippets' } }}>{result.title}</Link>
+              <Link to={`/snippet/${result.id}`} state={{ from: '/snippets' }}>{result.title}</Link>
               <span>{result.reason}</span>
             </li>
           ))}

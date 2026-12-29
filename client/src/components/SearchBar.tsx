@@ -1,4 +1,4 @@
-import { useRef, useEffect, KeyboardEvent, useContext } from 'react';
+import { useRef, useEffect, KeyboardEvent, useContext, type JSX } from 'react';
 import { SnippetsContext } from '../store';
 import { searchParser } from '../utils';
 

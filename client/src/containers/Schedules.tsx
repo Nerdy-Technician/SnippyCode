@@ -1,5 +1,5 @@
-import { useContext, useEffect, useMemo, useState } from 'react';
-import { Link, useHistory, useParams } from 'react-router-dom';
+import { useContext, useEffect, useMemo, useState, type JSX } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import axios from 'axios';
 import { StepValuesEditor } from '../components/Runbooks/StepValuesEditor';
 import { runValueProblems } from '../utils/snippetVariables';
@@ -545,7 +545,7 @@ const ScheduleForm = (props: {
 };
 
 const ScheduleList = (): JSX.Element => {
-  const history = useHistory();
+  const navigate = useNavigate();
   const { user } = useContext(AuthContext);
   const canEdit = canEditSnippets(user?.role);
   const [schedules, setSchedules] = useState<Schedule[] | null>(null);
@@ -586,7 +586,7 @@ const ScheduleList = (): JSX.Element => {
           <Card classes='variables-card'>
             <ScheduleForm
               initial={emptyForm()}
-              onSaved={schedule => history.push(`/schedules/${schedule.id}`)}
+              onSaved={schedule => navigate(`/schedules/${schedule.id}`)}
               onCancel={() => setCreating(false)}
             />
           </Card>
@@ -631,7 +631,7 @@ const ScheduleList = (): JSX.Element => {
 };
 
 const ScheduleView = (props: { id: number }): JSX.Element => {
-  const history = useHistory();
+  const navigate = useNavigate();
   const { user } = useContext(AuthContext);
   const canEdit = canEditSnippets(user?.role);
   const [schedule, setSchedule] = useState<ScheduleDetail | null>(null);
@@ -696,7 +696,7 @@ const ScheduleView = (props: { id: number }): JSX.Element => {
   const remove = async () => {
     if (window.confirm(`Delete "${schedule.name}" and its history?`)) {
       await axios.delete(`/api/schedules/${schedule.id}`);
-      history.push('/schedules');
+      navigate('/schedules');
     }
   };
 

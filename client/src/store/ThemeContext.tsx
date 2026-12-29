@@ -1,4 +1,4 @@
-import { createContext, ReactNode, useEffect, useMemo, useState } from 'react';
+import { createContext, ReactNode, useEffect, useMemo, useState, type JSX } from 'react';
 
 export type AppTheme = 'dark' | 'light' | 'midnight';
 

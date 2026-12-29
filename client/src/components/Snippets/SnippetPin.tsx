@@ -1,4 +1,4 @@
-import { useContext } from 'react';
+import { useContext, type JSX } from 'react';
 import { AuthContext, SnippetsContext } from '../../store';
 import { canEditSnippets } from '../../utils';
 import Icon from '@mdi/react';

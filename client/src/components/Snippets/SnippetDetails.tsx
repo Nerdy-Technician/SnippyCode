@@ -1,6 +1,6 @@
-import { useContext, useEffect, useState } from 'react';
+import { useContext, useEffect, useState, type JSX } from 'react';
 import { DangerousToggle } from '../Approvals/DangerousToggle';
-import { Link, useHistory } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { AuthContext, SnippetsContext } from '../../store';
 import { Response, Snippet } from '../../typescript/interfaces';
@@ -72,7 +72,7 @@ export const SnippetDetails = (props: Props): JSX.Element => {
   const [checksum, setChecksum] = useState('');
   const [copyNotice, setCopyNotice] = useState('');
 
-  const history = useHistory();
+  const navigate = useNavigate();
   const { user, snippetRun, snippetAssist, publicBaseUrl } = useContext(AuthContext);
   const canEdit = canEditSnippets(user?.role);
 
@@ -423,10 +423,7 @@ export const SnippetDetails = (props: Props): JSX.Element => {
             outline
             handler={() => {
               setSnippet(id);
-              history.push({
-                pathname: `/editor/${id}`,
-                state: { from: window.location.pathname }
-              });
+              navigate(`/editor/${id}`, { state: { from: window.location.pathname } });
             }}
           />
         )}

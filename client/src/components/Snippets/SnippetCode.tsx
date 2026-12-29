@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, type JSX } from 'react';
 import { findLanguage } from '../../utils';
 import hljs from 'highlight.js';
 import 'highlight.js/styles/atom-one-dark.css';

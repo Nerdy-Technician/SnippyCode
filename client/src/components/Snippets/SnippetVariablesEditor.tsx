@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from 'react';
+import { useContext, useEffect, useState, type JSX } from 'react';
 import { AuthContext } from '../../store';
 import { hasMinimumRole } from '../../utils/roles';
 import axios from 'axios';

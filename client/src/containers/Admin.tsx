@@ -1,4 +1,4 @@
-import { ChangeEvent, FormEvent, useCallback, useContext, useEffect, useState } from 'react';
+import { ChangeEvent, FormEvent, useCallback, useContext, useEffect, useState, type JSX } from 'react';
 import axios from 'axios';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {

@@ -78,7 +78,7 @@ export const httpsRequest = (options: {
         res.on('data', chunk => chunks.push(chunk));
         res.on('end', () => {
           const text = Buffer.concat(chunks).toString('utf8');
-          let json: any = {};
+          let json: any;
 
           try {
             json = text ? JSON.parse(text) : {};

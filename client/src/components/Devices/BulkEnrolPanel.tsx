@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from 'react';
+import { useContext, useEffect, useState, type JSX } from 'react';
 import axios from 'axios';
 import copy from 'clipboard-copy';
 import { SnippetsContext } from '../../store';

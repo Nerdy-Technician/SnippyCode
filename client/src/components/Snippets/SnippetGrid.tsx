@@ -1,5 +1,6 @@
 import { Snippet } from '../../typescript/interfaces';
 import { SnippetCard } from './SnippetCard';
+import type { JSX } from 'react';
 
 interface Props {
   snippets: Snippet[];

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type JSX } from 'react';
 import axios from 'axios';
 import { Response, Variable, VariableScope } from '../../typescript/interfaces';
 import { SECRET_MASK } from '../../utils';
