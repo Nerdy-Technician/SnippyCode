@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from 'react';
+import { useContext, useEffect, useState, type JSX } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
@@ -57,7 +57,7 @@ export const Navbar = (): JSX.Element => {
     <>
       <nav className={`navbar app-navbar ${menuOpen ? 'is-open' : ''}`}>
         <div className='container-lg'>
-          <NavLink exact to='/' className='navbar-brand'>
+          <NavLink end to='/' className='navbar-brand'>
             <img src='/CodeSnippy.png' alt='' />
             <span>SnippyCode</span>
           </NavLink>
@@ -76,7 +76,7 @@ export const Navbar = (): JSX.Element => {
           <ul className='navbar-nav' id='main-nav'>
             {visible.map(({ name, dest }) => (
               <li className='nav-item' key={dest}>
-                <NavLink exact={dest === '/'} to={dest} className='nav-link'>
+                <NavLink end={dest === '/'} to={dest} className='nav-link'>
                   {name}
                   {dest === '/approvals' && pendingApprovals > 0 && (
                     <span className='badge rounded-pill bg-warning text-dark ms-1' aria-label={`${pendingApprovals} waiting`}>

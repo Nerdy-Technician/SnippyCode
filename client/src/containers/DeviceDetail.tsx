@@ -1,5 +1,5 @@
-import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useHistory, useLocation, useParams } from 'react-router-dom';
+import { useCallback, useContext, useEffect, useMemo, useRef, useState, type JSX } from 'react';
+import { Link, useNavigate, useLocation, useParams } from 'react-router-dom';
 import axios from 'axios';
 import { Card, Layout } from '../components/UI';
 import {
@@ -994,7 +994,7 @@ const LogsTab = (props: { device: Detail }) => {
 
 export const DeviceDetail = (): JSX.Element => {
   const { id } = useParams<{ id: string }>();
-  const history = useHistory();
+  const navigate = useNavigate();
   const location = useLocation();
   const { device, error, busy, runTool, act, notice, setNotice, load } = useDevice(Number(id));
   const { user } = useContext(AuthContext);
@@ -1030,7 +1030,7 @@ export const DeviceDetail = (): JSX.Element => {
   const tab: Tab = (TABS as readonly string[]).includes(tabParam) ? tabParam : 'summary';
   const setTab = (next: Tab) => {
     setNotice(null);
-    history.replace({ search: next === 'summary' ? '' : `?tab=${next}` });
+    navigate({ search: next === 'summary' ? '' : `?tab=${next}` }, { replace: true });
   };
   const autoRefreshed = useRef<Set<string>>(new Set());
   const tool = TAB_TOOL[tab];

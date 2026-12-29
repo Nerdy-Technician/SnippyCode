@@ -1,5 +1,5 @@
-import { useContext, useEffect, useState } from 'react';
-import { Link, useHistory, useParams } from 'react-router-dom';
+import { useContext, useEffect, useState, type JSX } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import axios from 'axios';
 import { AuthContext, SnippetsContext } from '../store';
 import { Card, Layout } from '../components/UI';
@@ -72,7 +72,7 @@ export const RunbookRunList = (props: {
 };
 
 const RunbookList = (): JSX.Element => {
-  const history = useHistory();
+  const navigate = useNavigate();
   const { user } = useContext(AuthContext);
   const canEdit = canEditSnippets(user?.role);
   const [runbooks, setRunbooks] = useState<RunbookListItem[] | null>(null);
@@ -94,7 +94,7 @@ const RunbookList = (): JSX.Element => {
   const create = async () => {
     try {
       const res = await axios.post<Response<Runbook>>('/api/runbooks', { title, steps: [] });
-      history.push(`/runbooks/${res.data.data.id}?edit=1`);
+      navigate(`/runbooks/${res.data.data.id}?edit=1`);
     } catch (err) {
       setError(apiError(err, 'Could not create the runbook.'));
     }
@@ -196,7 +196,7 @@ const RunbookList = (): JSX.Element => {
 };
 
 const RunbookDetail = (props: { id: number }): JSX.Element => {
-  const history = useHistory();
+  const navigate = useNavigate();
   const { user, snippetRun } = useContext(AuthContext);
   const { snippets, getSnippets, sites, selectedSiteId } = useContext(SnippetsContext);
   const canEdit = canEditSnippets(user?.role);
@@ -279,7 +279,7 @@ const RunbookDetail = (props: { id: number }): JSX.Element => {
       setRunbook(res.data.data);
       setDraft({ ...draft, steps: res.data.data.steps });
       setEditing(false);
-      history.replace(`/runbooks/${props.id}`);
+      navigate(`/runbooks/${props.id}`, { replace: true });
     } catch (err) {
       setError(apiError(err, 'Could not save the runbook.'));
     } finally {
@@ -293,7 +293,7 @@ const RunbookDetail = (props: { id: number }): JSX.Element => {
     }
 
     await axios.delete(`/api/runbooks/${props.id}`);
-    history.push('/runbooks');
+    navigate('/runbooks');
   };
 
   const start = async () => {
@@ -307,7 +307,7 @@ const RunbookDetail = (props: { id: number }): JSX.Element => {
         setError(approvalMessage(approval));
         return;
       }
-      history.push(`/runbooks/runs/${res.data.data.id}`);
+      navigate(`/runbooks/runs/${res.data.data.id}`);
     } catch (err) {
       setError(apiError(err, 'Could not start the runbook.'));
     }

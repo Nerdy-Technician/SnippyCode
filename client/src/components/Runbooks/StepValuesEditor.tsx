@@ -1,5 +1,6 @@
 import { findTemplateVariables } from '../../utils/templateVars';
 import { VariableDefinition } from '../../utils/snippetVariables';
+import type { JSX } from 'react';
 
 interface Props {
   code: string;

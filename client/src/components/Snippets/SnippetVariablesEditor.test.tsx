@@ -1,7 +1,6 @@
 /* eslint-disable testing-library/no-unnecessary-act -- plain react-dom rendering, no Testing Library here */
-import { act } from 'react-dom/test-utils';
+import { act, useState } from 'react';
 import { createRoot, Root } from 'react-dom/client';
-import { useState } from 'react';
 import axios from 'axios';
 import { SnippetVariablesEditor } from './SnippetVariablesEditor';
 import { VariableDefinition } from '../../utils/snippetVariables';

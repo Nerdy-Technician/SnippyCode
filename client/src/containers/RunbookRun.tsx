@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from 'react';
+import { useContext, useEffect, useState, type JSX } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import axios from 'axios';
 import { AuthContext, SnippetsContext } from '../store';

@@ -3,7 +3,7 @@
    Library); those rules mistake root.render() for Testing Library's render(). */
 import { act } from 'react';
 import { createRoot, Root } from 'react-dom/client';
-import { MemoryRouter, Route } from 'react-router-dom';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import axios from 'axios';
 import { PublicSnippet } from './PublicSnippet';
 import { REMOTE_EXECUTE_WARNING } from '../utils';
@@ -47,7 +47,9 @@ beforeEach(async () => {
   await act(async () => {
     root.render(
       <MemoryRouter initialEntries={[`/s/${snippet.rawSlug}`]}>
-        <Route path='/s/:rawRef' component={PublicSnippet} />
+        <Routes>
+          <Route path='/s/:rawRef' element={<PublicSnippet />} />
+        </Routes>
       </MemoryRouter>
     );
   });
@@ -115,7 +117,9 @@ describe('share expiry and one-shot links', () => {
     await act(async () => {
       root.render(
         <MemoryRouter initialEntries={['/s/other-ref.sh']}>
-          <Route path='/s/:rawRef' component={PublicSnippet} />
+          <Routes>
+            <Route path='/s/:rawRef' element={<PublicSnippet />} />
+          </Routes>
         </MemoryRouter>
       );
     });

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type JSX } from 'react';
 import axios from 'axios';
 import { Card } from '../UI';
 import { apiError } from '../Variables/VariableFields';

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ResolvedVariable, VariableSource } from '../../utils';
 import { Card } from '../UI';
+import type { JSX } from 'react';
 
 export type { ResolvedVariable };
 

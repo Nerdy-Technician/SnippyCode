@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type JSX } from 'react';
 import axios from 'axios';
 import { parseTags, useSharedTags } from '../../utils';
 import { apiError } from '../Variables/VariableFields';

@@ -1,4 +1,5 @@
 import { tagTextColor } from '../../utils/sharedTags';
+import type { JSX } from 'react';
 
 export const TagChip = (props: { name: string; color?: string | null; active?: boolean; onClick?: () => void }): JSX.Element => {
   const style = props.color ? { background: props.color, color: tagTextColor(props.color), borderColor: props.color } : undefined;

@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from 'react';
+import { useContext, useEffect, useState, type JSX } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import axios from 'axios';
 import copy from 'clipboard-copy';
@@ -17,10 +17,6 @@ import {
   REMOTE_EXECUTE_WARNING
 } from '../utils';
 
-interface Params {
-  rawRef: string;
-}
-
 interface PublicSnippetData {
   id: number;
   title: string;
@@ -38,7 +34,7 @@ interface PublicSnippetData {
 }
 
 export const PublicSnippet = (): JSX.Element => {
-  const { rawRef } = useParams<Params>();
+  const { rawRef } = useParams() as { rawRef: string };
   const [snippet, setSnippet] = useState<PublicSnippetData | null>(null);
   const [error, setError] = useState('');
   const { publicBaseUrl } = useContext(AuthContext);

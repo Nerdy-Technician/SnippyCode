@@ -1,5 +1,5 @@
 /* eslint-disable testing-library/no-unnecessary-act -- plain react-dom rendering, no Testing Library here */
-import { act } from 'react-dom/test-utils';
+import { act } from 'react';
 import { createRoot, Root } from 'react-dom/client';
 import axios from 'axios';
 import { SnippetsContext } from '../../store';

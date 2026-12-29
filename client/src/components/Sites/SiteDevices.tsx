@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type JSX } from 'react';
 import axios from 'axios';
 import copy from 'clipboard-copy';
 import { Device, Enrollment, Response } from '../../typescript/interfaces';

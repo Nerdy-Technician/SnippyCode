@@ -1,4 +1,5 @@
 import ReactMarkdown from 'react-markdown';
+import type { JSX } from 'react';
 
 interface Props {
   markdown: string;

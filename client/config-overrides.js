@@ -49,4 +49,14 @@ const devServer = configFunction => (proxy, allowedHost) => {
   return config;
 };
 
-module.exports = { webpack: override, devServer };
+// CRA's Jest 27 does not read package "exports", so point react-router-dom's
+// internal react-router/dom import at its CommonJS build
+const jest = config => {
+  config.moduleNameMapper = {
+    ...(config.moduleNameMapper || {}),
+    '^react-router/dom$': '<rootDir>/node_modules/react-router/dist/development/dom-export.js'
+  };
+  return config;
+};
+
+module.exports = { webpack: override, devServer, jest };

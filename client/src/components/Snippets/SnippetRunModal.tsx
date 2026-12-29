@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { approvalMessage, heldApproval } from '../../utils/approvals';
-import { useContext, useEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useRef, useState, type JSX } from 'react';
 import axios from 'axios';
 import { AuthContext } from '../../store';
 import { AgentJobState, Device, Response, Site, Snippet } from '../../typescript/interfaces';

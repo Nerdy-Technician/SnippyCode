@@ -1,4 +1,4 @@
-import { useEffect, useContext } from 'react';
+import { useEffect, useContext, type JSX } from 'react';
 import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
@@ -32,7 +32,7 @@ const QuickList = (props: {
       <ul className='quick-list'>
         {props.items.map(snippet => (
           <li key={snippet.id}>
-            <Link to={{ pathname: `/snippet/${snippet.id}`, state: { from: '/' } }}>
+            <Link to={`/snippet/${snippet.id}`} state={{ from: '/' }}>
               {snippet.title}
             </Link>
             <span>{props.meta(snippet)}</span>

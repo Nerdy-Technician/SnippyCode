@@ -1,4 +1,4 @@
-import { useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { useContext, useEffect, useMemo, useRef, useState, type JSX } from 'react';
 import axios from 'axios';
 import { approvalMessage, heldApproval } from '../../utils/approvals';
 import { SnippetsContext } from '../../store';

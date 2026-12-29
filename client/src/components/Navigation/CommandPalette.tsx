@@ -1,5 +1,5 @@
-import { useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { useHistory } from 'react-router-dom';
+import { useContext, useEffect, useMemo, useRef, useState, type JSX } from 'react';
+import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { AuthContext, SnippetsContext } from '../../store';
 import { Response, RunbookListItem, Schedule } from '../../typescript/interfaces';
@@ -41,7 +41,7 @@ const score = (text: string, query: string): number => {
 
 export const CommandPalette = (props: { open: boolean; onClose: () => void }): JSX.Element | null => {
   const { open, onClose } = props;
-  const history = useHistory();
+  const navigate = useNavigate();
   const { user } = useContext(AuthContext);
   const { snippets, getSnippets, sites, getSites } = useContext(SnippetsContext);
   const [query, setQuery] = useState('');
@@ -135,7 +135,7 @@ export const CommandPalette = (props: { open: boolean; onClose: () => void }): J
 
   const go = (item?: Item) => {
     if (item) {
-      history.push(item.to);
+      navigate(item.to);
       onClose();
     }
   };

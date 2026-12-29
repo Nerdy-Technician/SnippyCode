@@ -1,4 +1,4 @@
-import { useContext } from 'react';
+import { useContext, type JSX } from 'react';
 import { Link } from 'react-router-dom';
 import { Card, Layout } from '../components/UI';
 import { AuthContext } from '../store';

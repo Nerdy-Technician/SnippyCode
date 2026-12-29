@@ -1,5 +1,5 @@
-import { Fragment, useContext, useEffect, useMemo, useState } from 'react';
-import { Link, useHistory, useLocation, useParams } from 'react-router-dom';
+import { Fragment, useContext, useEffect, useMemo, useState, type JSX } from 'react';
+import { Link, useNavigate, useLocation, useParams } from 'react-router-dom';
 import axios from 'axios';
 import { AuthContext, SnippetsContext } from '../store';
 import { Card, Layout } from '../components/UI';
@@ -131,7 +131,7 @@ const siteToForm = (site: Site): SiteForm => ({
 
 export const Sites = (): JSX.Element => {
   const { id } = useParams<{ id?: string }>();
-  const history = useHistory();
+  const navigate = useNavigate();
   const { user } = useContext(AuthContext);
   const {
     sites,
@@ -170,7 +170,7 @@ export const Sites = (): JSX.Element => {
     ? (new URLSearchParams(location.search).get('tab') as SiteTab)
     : 'overview';
   const setTab = (next: SiteTab) =>
-    history.replace({ pathname: location.pathname, search: next === 'overview' ? '' : `?tab=${next}` });
+    navigate({ pathname: location.pathname, search: next === 'overview' ? '' : `?tab=${next}` }, { replace: true });
 
   const loadDevices = () => {
     if (!site) {
@@ -288,7 +288,7 @@ export const Sites = (): JSX.Element => {
       } else {
         const res = await axios.post<Response<Site>>('/api/sites', body);
         setCreating(false);
-        history.push(`/sites/${res.data.data.id}`);
+        navigate(`/sites/${res.data.data.id}`);
       }
 
       setForm(emptyForm);
@@ -317,7 +317,7 @@ export const Sites = (): JSX.Element => {
       }
       getSites();
       getVariables();
-      history.push('/sites');
+      navigate('/sites');
     } catch (err) {
       setError(apiError(err, 'Could not delete the site.'));
     }
@@ -384,7 +384,7 @@ export const Sites = (): JSX.Element => {
         `/api/runbooks/${runbookToStart}/runs`,
         { siteId: site.id }
       );
-      history.push(`/runbooks/runs/${res.data.data.id}`);
+      navigate(`/runbooks/runs/${res.data.data.id}`);
     } catch (err) {
       setError(apiError(err, 'Could not start the runbook.'));
     }

@@ -1,4 +1,4 @@
-import { Fragment, useContext, useEffect, useMemo, useState } from 'react';
+import { Fragment, useContext, useEffect, useMemo, useState, type JSX } from 'react';
 import { useParams, useLocation } from 'react-router-dom';
 import { SnippetCode } from '../components/Snippets/SnippetCode';
 import { Layout, PageHeader, Card } from '../components/UI';
@@ -8,19 +8,15 @@ import { SnippetDocs } from '../components/Snippets/SnippetDocs';
 import { SnippetVariables } from '../components/Snippets/SnippetVariables';
 import { renderForDisplay, resolveVariables } from '../utils';
 
-interface Params {
-  id: string;
-}
-
 export const Snippet = (): JSX.Element => {
   const { currentSnippet, getSnippetById, trackActivity, variables, sites, selectedSiteId } =
     useContext(SnippetsContext);
-  const { id } = useParams<Params>();
+  const { id } = useParams() as { id: string };
   const [inputs, setInputs] = useState<Record<string, string>>({});
 
   // Get previous location
-  const location = useLocation<{ from: string }>();
-  const { from } = location.state || '/snippets';
+  const location = useLocation();
+  const from = (location.state as { from?: string } | null)?.from;
 
   useEffect(() => {
     setInputs({});
